@@ -98,7 +98,7 @@ services:
   mock:
     # Multi-arch: runs natively on arm64 and amd64. The -alpine tag is
     # amd64-only and would run emulated on Apple Silicon, skewing timings.
-    image: wiremock/wiremock:3.13.2@sha256:0d4ecb3e4dc8213fd7a4d37d6a78f6e6b553a6d2e15bd51b0999781282ac61b3
+    image: wiremock/wiremock:3.13.3-1@sha256:69813a9bda7dc3b9761d009a93bc7ea1cd716d148eb0616572faba9b6cc079a3
     ports:
       - "127.0.0.1:8081:8080"
     volumes:
@@ -130,7 +130,7 @@ services:
   flagd:
     # OpenFeature sidecar. The API evaluates flags over OFREP (HTTP, port
     # 8016); no OpenFeature SDK or gRPC dependency is needed.
-    image: ghcr.io/open-feature/flagd:v0.17.0@sha256:c9f21380dfe51d3ad662a116bc350c7692dead7a8d1e640aa0f6b40cd3d966df
+    image: ghcr.io/open-feature/flagd:v0.19.0@sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808
     ports:
       - "127.0.0.1:8016:8016"
     volumes:
@@ -152,7 +152,7 @@ services:
     # The load generator for the performance tests in perf/. Not started by
     # `up`: `make perf PROFILE=<name>` runs it on demand (the perf profile),
     # on this network, so it reaches the API container directly.
-    image: grafana/k6:2.3.0@sha256:9c2dee7f8ed74d317e4027c06a10f169b625638189de8d4555d0b3486a5aeb34
+    image: grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276
     profiles: [perf]
     volumes:
       - ./perf:/perf:ro
@@ -171,7 +171,7 @@ services:
   # loopback only: its UI at :16686, and OTLP at :4318, for an API run with
   # go run.
   jaeger:
-    image: jaegertracing/jaeger:2.22.0@sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17
+    image: jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
     profiles: [tracing]
     ports:
       - "127.0.0.1:16686:16686"
@@ -206,7 +206,7 @@ services:
       - --disable_metrics=advtcp,cpu_topology,cpuset,disk,diskIO,hugetlb,memory_numa,percpu,process,referenced_memory,resctrl,sched,tcp,udp
 
   prometheus:
-    image: prom/prometheus:v3.15.0@sha256:efd719c99d83b060d9daefdcf00360461adf279f45ef5391f8d111892118753e
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     profiles: [monitoring]
     ports:
       - "127.0.0.1:9090:9090"
@@ -219,7 +219,7 @@ services:
       - --web.enable-remote-write-receiver
 
   grafana:
-    image: grafana/grafana:13.2.3@sha256:b28bae15e219c998fb0e0424ed724930cc61b1f61fb404d47c862f9a23f9e572
+    image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
     profiles: [monitoring]
     ports:
       - "127.0.0.1:3000:3000"
