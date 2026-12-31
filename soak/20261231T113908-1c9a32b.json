@@ -1,0 +1,19 @@
+{
+  "sha": "1c9a32b408d93f5658a2ffb3f174bb42365f2f0a",
+  "time": "2026-12-31T11:39:06Z",
+  "subject": "Merge pull request #82 from ajlatour/init-resource",
+  "minutes": 25,
+  "heap_live_bytes": {
+    "start": 959152,
+    "end": 936952
+  },
+  "goroutines": {
+    "start": 51,
+    "end": 51
+  },
+  "mapped_bytes": {
+    "start": 18540824,
+    "end": 18540824
+  },
+  "grew": []
+}
